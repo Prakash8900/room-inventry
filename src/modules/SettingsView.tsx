@@ -307,7 +307,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div>
             <p className="text-sm font-medium text-slate-900">Load MP Bhawan Default Layout (104 Rooms)</p>
             <p className="text-xs text-slate-500">
-              Restores MP Bhawan across Floors 1–6 (F2: 26, F3: 24, F4: 23, F5: 20, F6: 11) with 30 default assets.
+              Restores MP Bhawan across Floors 1–6 (F2: 26, F3: 24, F4: 23, F5: 20, F6: 11) with 45 default assets.
             </p>
           </div>
           <button
@@ -324,7 +324,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div>
             <p className="text-sm font-medium text-red-700">Clear Rooms & Inspection Data</p>
             <p className="text-xs text-slate-500">
-              Removes all rooms, room inventory records, and inspection history while keeping the 30 default Asset Master items.
+              Removes all rooms, room inventory records, and inspection history while keeping the 45 default Asset Master items.
             </p>
           </div>
           <button

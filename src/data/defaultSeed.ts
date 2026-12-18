@@ -12,7 +12,7 @@ import {
   VerificationStatus,
 } from '../types/inventory';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 export const HOTEL_FLOORS = [1, 2, 3, 4, 5, 6] as const;
 
@@ -101,6 +101,27 @@ const DEFAULT_ASSETS_RAW: Array<{
   { id: 'AST-028', code: 'LIN-003', name: 'Blanket', categoryId: 'cat_linen', categoryName: 'LINEN', qty: 1, desc: 'All-season duvet or thermal fleece blanket' },
   { id: 'AST-029', code: 'LIN-004', name: 'Bath Towel', categoryId: 'cat_linen', categoryName: 'LINEN', qty: 2, desc: '550 GSM white cotton bath towels' },
   { id: 'AST-030', code: 'LIN-005', name: 'Hand Towel', categoryId: 'cat_linen', categoryName: 'LINEN', qty: 2, desc: '500 GSM cotton washbasin hand towels' },
+
+  // ADDITIONAL FURNITURE
+  { id: 'AST-031', code: 'FRN-007', name: '3 Seater Sofa', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Three-seater guest room sofa' },
+  { id: 'AST-032', code: 'FRN-008', name: '2 Seater Sofa', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Two-seater loveseat sofa' },
+  { id: 'AST-033', code: 'FRN-009', name: '1 Seater Sofa', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Single-seater lounge armchair sofa' },
+  { id: 'AST-034', code: 'FRN-010', name: 'Study Chair', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Ergonomic desk study chair' },
+  { id: 'AST-035', code: 'FRN-011', name: 'Study Table', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Writing and laptop study desk' },
+  { id: 'AST-036', code: 'FRN-012', name: 'TV Drawer', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Under-TV media console and storage drawer' },
+  { id: 'AST-037', code: 'FRN-013', name: 'Centre Table', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Coffee or centre lounge table' },
+  { id: 'AST-038', code: 'FRN-014', name: 'Round Table', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 1, desc: 'Circular side or tea table' },
+  { id: 'AST-039', code: 'FRN-015', name: 'Bedside Table', categoryId: 'cat_furniture', categoryName: 'FURNITURE', qty: 2, desc: 'Nightstand table beside the bed' },
+
+  // DOORS, LOCKS & WALL DECOR
+  { id: 'AST-040', code: 'ACC-006', name: 'Main Door', categoryId: 'cat_accessories', categoryName: 'ROOM ACCESSORIES', qty: 1, desc: 'Primary room entrance door leaf and frame' },
+  { id: 'AST-041', code: 'ACC-007', name: 'Bedroom Door', categoryId: 'cat_accessories', categoryName: 'ROOM ACCESSORIES', qty: 1, desc: 'Interior bedroom partition door' },
+  { id: 'AST-042', code: 'ACC-008', name: 'Main Door Lock', categoryId: 'cat_accessories', categoryName: 'ROOM ACCESSORIES', qty: 1, desc: 'Keycard or mortise security lock on main door' },
+  { id: 'AST-043', code: 'ACC-009', name: 'Bedroom Door Lock', categoryId: 'cat_accessories', categoryName: 'ROOM ACCESSORIES', qty: 1, desc: 'Privacy latch and handle lock on bedroom door' },
+  { id: 'AST-044', code: 'ACC-010', name: 'Painting', categoryId: 'cat_accessories', categoryName: 'ROOM ACCESSORIES', qty: 1, desc: 'Framed decorative wall artwork or painting' },
+
+  // ADDITIONAL ELECTRICAL
+  { id: 'AST-045', code: 'ELE-006', name: 'Bedside Lamp', categoryId: 'cat_electrical', categoryName: 'ELECTRICAL', qty: 2, desc: 'Nightstand reading and ambient lamp' },
 ];
 
 export function createDefaultCategories(): AssetCategory[] {

@@ -63,9 +63,26 @@ export function migrateDatabase(raw: Partial<HotelInventoryDatabase>): HotelInve
     ? raw.categories
     : createDefaultCategories();
 
-  const assets = Array.isArray(raw.assets)
-    ? raw.assets
-    : createDefaultAssets();
+  const defaultAssets = createDefaultAssets();
+  let assets = Array.isArray(raw.assets) ? [...raw.assets] : defaultAssets;
+
+  // Non-destructive v3 migration: append new default assets (AST-031..AST-045) if missing,
+  // without overwriting or deleting any existing user-edited assets or room inventories.
+  if ((raw.schemaVersion || 1) < 3 && Array.isArray(raw.assets)) {
+    const existingIds = new Set(assets.map((a) => a.id));
+    const existingNames = new Set(assets.map((a) => a.name.trim().toLowerCase()));
+    const existingCodes = new Set(assets.map((a) => a.assetCode.trim().toLowerCase()));
+
+    for (const defAsset of defaultAssets) {
+      if (
+        !existingIds.has(defAsset.id) &&
+        !existingNames.has(defAsset.name.trim().toLowerCase()) &&
+        !existingCodes.has(defAsset.assetCode.trim().toLowerCase())
+      ) {
+        assets.push(defAsset);
+      }
+    }
+  }
 
   const rooms = Array.isArray(raw.rooms) ? raw.rooms : [];
   const roomInventories = Array.isArray(raw.roomInventories)
