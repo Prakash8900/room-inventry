@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Room Asset Ledger",
+  "description": "Hotel Fixed Asset Inventory Management System for room-wise fixed asset tracking, physical verification, reporting, and local backup management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
